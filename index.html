@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ถึงคนพิเศษของเรา 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ==================================================
+   RESET
+================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Kanit',sans-serif;
+    color:#385963;
+    overflow-x:hidden;
+
+    background-color:#fafcf9;
+
+    background-image:
+        radial-gradient(
+            rgba(70,100,100,.055) .7px,
+            transparent .7px
+        ),
+        linear-gradient(
+            120deg,
+            rgba(168,230,207,.12),
+            transparent 40%,
+            rgba(142,216,248,.12)
+        );
+
+    background-size:
+        5px 5px,
+        100% 100%;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(168,230,207,.35),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 85% 30%,
+            rgba(142,216,248,.30),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(255,255,255,.9),
+            transparent 45%
+        );
+}
+
+
+/* ==================================================
+   CANVAS
+================================================== */
+
+canvas{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:-2;
+    pointer-events:none;
+}
+
+
+/* ==================================================
+   SECTION
+================================================== */
+
+section{
+    width:100%;
+    min-height:100vh;
+    min-height:100svh;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:40px 20px;
+}
+
+
+/* ==================================================
+   HERO
+================================================== */
+
+.hero{
+    text-align:center;
+    animation:fadeUp 1.2s ease;
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.small-title{
+
+    color:#6daebc;
+
+    font-size:13px;
+
+    letter-spacing:6px;
+
+    margin-bottom:25px;
+
+    font-weight:400;
+}
+
+h1{
+
+    font-family:
+        'Playfair Display',
+        serif;
+
+    font-size:
+        clamp(65px,12vw,145px);
+
+    line-height:1;
+
+    letter-spacing:2px;
+}
+
+
+/* ==================================================
+   GRADIENT
+================================================== */
+
+.gradient{
+
+    background:
+        linear-gradient(
+            90deg,
+            #589daf,
+            #77cfc4,
+            #74bfe3,
+            #589daf
+        );
+
+    background-size:300% auto;
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    color:transparent;
+
+    animation:
+        luxuryGradient 6s linear infinite;
+}
+
+@keyframes luxuryGradient{
+
+    to{
+        background-position:300% center;
+    }
+
+}
+
+
+/* ==================================================
+   SUBTITLE
+================================================== */
+
+.subtitle{
+
+    max-width:650px;
+
+    margin:30px auto;
+
+    color:#657b81;
+
+    font-size:18px;
+
+    line-height:2;
+
+    font-weight:300;
+}
+
+
+/* ==================================================
+   BUTTON
+================================================== */
+
+.btn{
+
+    border:
+        1px solid
+        rgba(85,160,175,.28);
+
+    background:
+        rgba(255,255,255,.72);
+
+    color:#426a73;
+
+    padding:
+        15px 30px;
+
+    border-radius:50px;
+
+    font-family:inherit;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    backdrop-filter:blur(10px);
+
+    box-shadow:
+        0 8px 25px
+        rgba(80,150,165,.10);
+}
+
+.btn:hover{
+
+    transform:
+        translateY(-5px)
+        scale(1.03);
+
+    background:#ffffff;
+
+    box-shadow:
+        0 15px 40px
+        rgba(80,170,185,.20);
+}
+
+
+/* ==================================================
+   QUESTION SECTION
+================================================== */
+
+#question{
+
+    position:relative;
+
+    width:100%;
+
+    min-height:100vh;
+    min-height:100svh;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:
+        50px 20px;
+
+    perspective:1200px;
+}
+
+
+/* ==================================================
+   QUESTION PAPER
+================================================== */
+
+.question-paper{
+
+    position:relative;
+
+    width:min(900px, 100%);
+
+    min-height:600px;
+
+    transform-style:preserve-3d;
+
+    transform:
+        rotateX(-75deg)
+        scale(.85)
+        translateY(80px);
+
+    opacity:0;
+
+    transform-origin:top center;
+
+    transition:
+        transform 1.2s cubic-bezier(.22,.61,.36,1),
+        opacity .8s ease;
+}
+
+#question.show-paper .question-paper{
+
+    transform:
+        rotateX(0deg)
+        scale(1)
+        translateY(0);
+
+    opacity:1;
+}
+
+
+/* ==================================================
+   PAPER FOLD LINE
+================================================== */
+
+.question-paper::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:8%;
+    right:8%;
+
+    top:0;
+
+    height:2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(100,150,155,.20),
+            transparent
+        );
+
+    opacity:0;
+
+    transition:
+        opacity .5s ease .3s;
+
+    pointer-events:none;
+}
+
+#question.show-paper .question-paper::after{
+
+    opacity:1;
+}
+
+
+/* ==================================================
+   CARD
+================================================== */
+
+.card{
+
+    position:relative;
+
+    width:100%;
+
+    min-height:600px;
+
+    padding:65px 45px;
+
+    text-align:center;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.78);
+
+    border:1px solid rgba(100,175,185,.25);
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:
+        0 25px 80px rgba(70,120,130,.15),
+        inset 0 0 50px rgba(255,255,255,.9);
+
+    animation:
+        cardFloat 5s ease-in-out infinite;
+
+    /*
+       สำคัญมาก
+       ปุ่มจะสามารถอยู่ภายใน card ได้
+    */
+    overflow:hidden;
+}
+
+@keyframes cardFloat{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-5px);
+    }
+
+}
+
+
+/* ==================================================
+   INNER BORDER
+================================================== */
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:9px;
+
+    border:
+        1px solid
+        rgba(105,185,190,.16);
+
+    border-radius:23px;
+
+    pointer-events:none;
+
+    z-index:1;
+}
+
+
+/* ==================================================
+   CARD CONTENT
+================================================== */
+
+.card > *:not(.think){
+
+    position:relative;
+
+    z-index:5;
+}
+
+
+/* ==================================================
+   HEART
+================================================== */
+
+.heart{
+
+    width:125px;
+    height:125px;
+
+    margin:
+        0 auto 30px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:62px;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(142,216,248,.30),
+            rgba(168,230,207,.16),
+            transparent 70%
+        );
+
+    animation:
+        heartPulse 2s infinite;
+
+    box-shadow:
+
+        0 0 60px
+        rgba(100,190,200,.16);
+}
+
+@keyframes heartPulse{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.08);
+    }
+
+}
+
+
+/* ==================================================
+   QUESTION TEXT
+================================================== */
+
+.question{
+
+    font-family:
+        'Playfair Display',
+        serif;
+
+    color:#315d68;
+
+    font-size:
+        clamp(45px,8vw,85px);
+
+    margin-bottom:25px;
+
+    letter-spacing:1px;
+
+    line-height:1.15;
+}
+
+
+/* ==================================================
+   BUTTON AREA
+================================================== */
+
+.answer-buttons{
+
+    margin-top:40px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:15px;
+
+    flex-wrap:nowrap;
+
+    width:100%;
+
+    min-height:80px;
+
+    /*
+       ปกติยังเป็น relative
+       แต่เมื่อปุ่มหนี จะเปลี่ยนเป็น static
+       เพื่อให้ .card เป็นกรอบอ้างอิง
+    */
+    position:relative;
+
+    z-index:10;
+}
+
+
+/*
+   เมื่อปุ่มเริ่มหนี
+   ให้ answer-buttons ไม่เป็น containing block
+   ปุ่มจึงยึด .card แทน
+*/
+.answer-buttons:has(.think.running){
+
+    position:static;
+}
+
+
+/* ==================================================
+   YES
+================================================== */
+
+.yes{
+
+    border:none;
+
+    padding:
+        17px 42px;
+
+    color:white;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #79cfe4,
+            #9edfc8
+        );
+
+    box-shadow:
+
+        0 12px 30px
+        rgba(90,180,190,.23);
+
+    position:relative;
+
+    z-index:30;
+}
+
+.yes:hover{
+
+    transform:
+        translateY(-4px)
+        scale(1.04);
+
+    box-shadow:
+
+        0 18px 40px
+        rgba(90,180,190,.30);
+}
+
+
+/* ==================================================
+   THINK BUTTON
+================================================== */
+
+.think{
+
+    color:#527078;
+
+    background:rgba(255,255,255,.75);
+
+    border:
+        1px solid
+        rgba(100,175,185,.25);
+
+    position:relative;
+
+    z-index:50;
+
+    transition:
+        left .35s ease,
+        top .35s ease,
+        transform .25s ease;
+
+    white-space:nowrap;
+
+    flex-shrink:0;
+}
+
+.think:hover{
+
+    background:#ffffff;
+}
+
+
+/*
+   ==================================================
+   สำคัญที่สุด
+   ปุ่มหนีจะอ้างอิงตำแหน่งจาก CARD
+   ==================================================
+*/
+
+.think.running{
+
+    position:absolute;
+
+    margin:0;
+
+    z-index:1000;
+
+    pointer-events:auto;
+
+    /*
+       ป้องกันปุ่มเกินความกว้างของ card
+    */
+    max-width:calc(100% - 30px);
+
+    /*
+       ทำให้ transition ตำแหน่งทำงานลื่น
+    */
+    will-change:left,top;
+}
+
+
+/* ==================================================
+   SHAKE
+================================================== */
+
+.think.shake{
+
+    animation:
+        shake .35s ease;
+}
+
+@keyframes shake{
+
+    0%{
+        transform:translateX(0);
+    }
+
+    25%{
+        transform:
+            translateX(-6px)
+            rotate(-2deg);
+    }
+
+    50%{
+        transform:
+            translateX(6px)
+            rotate(2deg);
+    }
+
+    75%{
+        transform:
+            translateX(-4px)
+            rotate(-1deg);
+    }
+
+    100%{
+        transform:translateX(0);
+    }
+
+}
+
+
+/* ==================================================
+   ANSWER
+================================================== */
+
+#answer{
+
+    margin-top:28px;
+
+    min-height:35px;
+
+    color:#5da5a2;
+
+    font-size:18px;
+
+    animation:
+        fadeAnswer .5s ease;
+
+    position:relative;
+
+    z-index:40;
+}
+
+@keyframes fadeAnswer{
+
+    from{
+        opacity:0;
+        transform:translateY(8px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+
+/* ==================================================
+   FLOATING HEART
+================================================== */
+
+.floating-heart{
+
+    position:fixed;
+
+    bottom:-50px;
+
+    pointer-events:none;
+
+    z-index:100;
+
+    animation:
+        floatUp 4s linear forwards;
+
+    filter:
+        drop-shadow(
+            0 5px 8px
+            rgba(80,160,170,.15)
+        );
+}
+
+@keyframes floatUp{
+
+    0%{
+
+        transform:
+            translateY(0)
+            rotate(0deg)
+            scale(.7);
+
+        opacity:1;
+    }
+
+    100%{
+
+        transform:
+            translateY(-110vh)
+            rotate(360deg)
+            scale(1.3);
+
+        opacity:0;
+    }
+
+}
+
+
+/* ==================================================
+   LOADING
+================================================== */
+
+#loading{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:9999;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    overflow:hidden;
+
+    background:
+
+        radial-gradient(
+            circle at center,
+            #ffffff,
+            #f4fbf9 60%,
+            #edf8fa
+        );
+}
+
+
+/* ==================================================
+   PAPER
+================================================== */
+
+.paper{
+
+    position:absolute;
+
+    left:0;
+
+    width:100%;
+
+    height:50%;
+
+    z-index:3;
+
+    background-color:#fffefa;
+
+    background-image:
+
+        radial-gradient(
+            rgba(90,110,110,.045) .7px,
+            transparent .7px
+        ),
+
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.95),
+            rgba(244,250,248,.95)
+        );
+
+    background-size:
+        5px 5px,
+        100% 100%;
+
+    box-shadow:
+        0 8px 35px
+        rgba(70,110,115,.15);
+
+    transition:
+        transform 1.6s
+        cubic-bezier(.77,0,.18,1);
+}
+
+.top-paper{
+
+    top:0;
+
+    transform:translateY(0);
+
+    border-radius:
+        0 0 3px 3px;
+}
+
+.bottom-paper{
+
+    bottom:0;
+
+    transform:translateY(0);
+
+    border-radius:
+        3px 3px 0 0;
+}
+
+
+/* ==================================================
+   LOADING LINE
+================================================== */
+
+#loading::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    right:0;
+
+    top:50%;
+
+    height:2px;
+
+    z-index:4;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(100,120,120,.18),
+            transparent
+        );
+
+    box-shadow:
+        0 1px 5px
+        rgba(80,100,100,.12);
+
+    transition:
+        opacity .5s;
+}
+
+#loading::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    right:0;
+
+    top:50%;
+
+    height:60px;
+
+    z-index:4;
+
+    transform:
+        translateY(-50%);
+
+    background:
+
+        radial-gradient(
+            ellipse at center,
+            rgba(70,90,90,.12),
+            transparent 70%
+        );
+
+    pointer-events:none;
+
+    transition:
+        opacity .5s;
+}
+
+
+/* ==================================================
+   OPEN LOADING PAPER
+================================================== */
+
+#loading.open .top-paper{
+
+    transform:
+        translateY(-100%);
+}
+
+#loading.open .bottom-paper{
+
+    transform:
+        translateY(100%);
+}
+
+#loading.open::before,
+#loading.open::after{
+
+    opacity:0;
+}
+
+
+/* ==================================================
+   LOADING CONTENT
+================================================== */
+
+.loading-content{
+
+    position:relative;
+
+    z-index:10;
+
+    width:350px;
+
+    text-align:center;
+
+    color:#41616a;
+
+    transform:
+        translateY(20px);
+
+    transition:
+        opacity .5s,
+        transform .8s;
+}
+
+.paper-heart{
+
+    font-size:60px;
+
+    margin-bottom:15px;
+
+    animation:
+        paperPulse 1.3s infinite;
+}
+
+@keyframes paperPulse{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.10);
+    }
+
+}
+
+.loading-title{
+
+    font-family:
+        'Playfair Display',
+        serif;
+
+    font-size:32px;
+
+    color:#315d68;
+
+    margin-bottom:8px;
+}
+
+.loading-text{
+
+    color:#789198;
+
+    font-size:14px;
+
+    margin-bottom:22px;
+}
+
+.loader{
+
+    width:100%;
+
+    height:4px;
+
+    background:
+        rgba(90,150,160,.12);
+
+    border-radius:10px;
+
+    overflow:hidden;
+}
+
+.loader-bar{
+
+    width:0%;
+
+    height:100%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            #8ed8f8,
+            #a8e6cf
+        );
+
+    transition:
+        width .08s linear;
+}
+
+.loading-percent{
+
+    margin-top:10px;
+
+    font-size:12px;
+
+    color:#789198;
+
+    letter-spacing:2px;
+}
+
+#loading.open .loading-content{
+
+    opacity:0;
+
+    transform:
+        translateY(45px)
+        scale(.85);
+}
+
+#loading.finished{
+
+    visibility:hidden;
+
+    pointer-events:none;
+}
+
+
+/* ==================================================
+   TABLET
+================================================== */
+
+@media(max-width:900px){
+
+    .question-paper{
+
+        width:
+            min(700px, calc(100vw - 40px));
+
+        min-height:560px;
+    }
+
+    .card{
+
+        min-height:560px;
+
+        padding:
+            55px 35px;
+    }
+
+}
+
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media(max-width:700px){
+
+    section{
+
+        min-height:100svh;
+
+        padding:
+            25px 15px;
+    }
+
+
+    /* HERO */
+
+    .hero{
+
+        width:100%;
+
+        padding:
+            20px 10px;
+    }
+
+    .small-title{
+
+        font-size:10px;
+
+        letter-spacing:3px;
+
+        margin-bottom:18px;
+    }
+
+    h1{
+
+        font-size:
+            clamp(
+                48px,
+                17vw,
+                75px
+            );
+    }
+
+    .subtitle{
+
+        font-size:15px;
+
+        line-height:1.9;
+
+        margin:
+            22px auto;
+
+        max-width:330px;
+    }
+
+    .btn{
+
+        font-size:15px;
+
+        padding:
+            13px 25px;
+    }
+
+
+    /* QUESTION */
+
+    #question{
+
+        min-height:100svh;
+
+        width:100%;
+
+        padding:
+            25px 15px;
+    }
+
+
+    /* PAPER */
+
+    .question-paper{
+
+        width:100%;
+
+        max-width:390px;
+
+        min-height:520px;
+
+        display:flex;
+
+        align-items:center;
+
+        justify-content:center;
+
+        transform:
+
+            rotateX(-65deg)
+            scale(.88)
+            translateY(60px);
+    }
+
+
+    /* CARD */
+
+    .card{
+
+        width:100%;
+
+        max-width:390px;
+
+        min-height:520px;
+
+        padding:
+            38px 18px;
+
+        border-radius:24px;
+
+        /*
+           ยังคง hidden
+           เพื่อให้ปุ่มไม่มีทางหลุดกรอบ
+        */
+        overflow:hidden;
+    }
+
+    .card::before{
+
+        inset:7px;
+
+        border-radius:18px;
+    }
+
+
+    /* HEART */
+
+    .heart{
+
+        width:90px;
+
+        height:90px;
+
+        font-size:45px;
+
+        margin:
+            0 auto 20px;
+    }
+
+
+    /* QUESTION */
+
+    .question{
+
+        font-size:
+            clamp(
+                34px,
+                10vw,
+                52px
+            );
+
+        line-height:1.15;
+
+        margin-bottom:20px;
+    }
+
+
+    /* BUTTON */
+
+    .answer-buttons{
+
+        margin-top:30px;
+
+        gap:12px;
+
+        min-height:110px;
+
+        width:100%;
+
+        display:flex;
+
+        align-items:center;
+
+        justify-content:center;
+    }
+
+    .yes,
+    .think{
+
+        font-size:15px;
+
+        padding:
+            13px 22px;
+    }
+
+
+    /*
+       ปุ่มหนีบนมือถือ
+    */
+
+    .think.running{
+
+        max-width:
+            calc(100% - 24px);
+
+        /*
+           ทำให้ไม่ชนขอบ
+        */
+        white-space:nowrap;
+    }
+
+
+    /* ANSWER */
+
+    #answer{
+
+        font-size:15px;
+
+        line-height:1.7;
+
+        padding:
+            0 10px;
+
+        margin-top:20px;
+    }
+
+
+    /* LOADING */
+
+    .loading-content{
+
+        width:82%;
+
+        max-width:330px;
+
+        transform:
+            translateY(10px);
+    }
+
+    .paper-heart{
+
+        font-size:48px;
+
+        margin-bottom:10px;
+    }
+
+    .loading-title{
+
+        font-size:27px;
+    }
+
+    .loading-text{
+
+        font-size:13px;
+
+        margin-bottom:18px;
+    }
+
+    .loader{
+
+        height:4px;
+    }
+
+    .loading-percent{
+
+        font-size:11px;
+    }
+
+}
+
+
+/* ==================================================
+   SMALL PHONE
+================================================== */
+
+@media(max-width:380px){
+
+    section{
+
+        padding:
+            20px 10px;
+    }
+
+    #question{
+
+        padding:
+            20px 10px;
+    }
+
+    .question-paper{
+
+        width:100%;
+
+        max-width:350px;
+
+        min-height:480px;
+    }
+
+    .card{
+
+        max-width:350px;
+
+        min-height:480px;
+
+        padding:
+            30px 14px;
+    }
+
+    .heart{
+
+        width:75px;
+
+        height:75px;
+
+        font-size:38px;
+    }
+
+    .question{
+
+        font-size:32px;
+    }
+
+    .yes,
+    .think{
+
+        font-size:14px;
+
+        padding:
+            12px 18px;
+    }
+
+    .answer-buttons{
+
+        gap:8px;
+    }
+
+    .subtitle{
+
+        font-size:14px;
+    }
+
+    h1{
+
+        font-size:52px;
+    }
+
+}
+
+
+/* ==================================================
+   VERY SMALL HEIGHT SCREEN
+================================================== */
+
+@media(max-height:650px){
+
+    #question{
+
+        padding-top:30px;
+        padding-bottom:30px;
+    }
+
+    .question-paper{
+
+        min-height:500px;
+    }
+
+    .card{
+
+        min-height:500px;
+
+        padding-top:30px;
+        padding-bottom:30px;
+    }
+
+    .heart{
+
+        margin-bottom:15px;
+    }
+
+    .question{
+
+        margin-bottom:15px;
+    }
+
+    .answer-buttons{
+
+        margin-top:20px;
+    }
+
+}
+
+
+/* ==================================================
+   REDUCE MOTION
+================================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+
+        animation-duration:.01ms !important;
+
+        animation-iteration-count:1 !important;
+
+        scroll-behavior:auto !important;
+
+        transition-duration:.01ms !important;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     BACKGROUND
+================================================== -->
+
+<canvas id="paperParticles"></canvas>
+
+
+<!-- ==================================================
+     LOADING
+================================================== -->
+
+<div id="loading">
+
+    <div class="paper top-paper"></div>
+
+    <div class="paper bottom-paper"></div>
+
+
+    <div class="loading-content">
+
+        <div class="paper-heart">
+            💌
+        </div>
+
+        <div class="loading-title">
+            Hey, You!
+        </div>
+
+        <div class="loading-text">
+            เตรียมตัวตอบคำถามดี ๆ นะ... 👀
+        </div>
+
+        <div class="loader">
+
+            <div class="loader-bar"></div>
+
+        </div>
+
+        <div class="loading-percent">
+
+            <span id="percent">0</span>%
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     HERO
+================================================== -->
+
+<section class="hero">
+
+    <div>
+
+        <div class="small-title">
+            JUST A QUICK QUESTION
+        </div>
+
+        <h1>
+
+            <span class="gradient">
+                Dear N'Fang
+            </span>
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            รบกวนช่วยทำงานให้พี่หน่อย<br>
+
+            มีคำถามอยากให้ช่วยตอบ<br>
+
+            ตอบตามความจริงนะ!!
+
+        </p>
+
+
+        <button
+            class="btn"
+            onclick="goToQuestion()"
+        >
+
+            เปิดจดหมาย 💌
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     QUESTION
+================================================== -->
+
+<section id="question">
+
+    <div class="question-paper">
+
+        <div class="card">
+
+            <div class="small-title">
+                ONE IMPORTANT QUESTION
+            </div>
+
+
+            <div class="heart">
+                🤍
+            </div>
+
+
+            <div class="question">
+                Will you be my girlfriend?
+            </div>
+
+
+            <div class="answer-buttons">
+
+                <button
+                    class="btn yes"
+                    onclick="yesAnswer()"
+                >
+
+                    ตกลง ♥️
+
+                </button>
+
+
+                <button
+                    class="btn think"
+                    id="thinkBtn"
+                    type="button"
+                >
+
+                    ขอคิดดูก่อนนะ
+
+                </button>
+
+            </div>
+
+
+            <div id="answer"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+
+/* ==================================================
+   PAPER PARTICLES
+================================================== */
+
+const canvas =
+    document.getElementById(
+        "paperParticles"
+    );
+
+const ctx =
+    canvas.getContext("2d");
+
+let particles = [];
+
+
+function resize(){
+
+    canvas.width =
+        window.innerWidth;
+
+    canvas.height =
+        window.innerHeight;
+
+    particles = [];
+
+    for(let i=0;i<45;i++){
+
+        particles.push({
+
+            x:
+                Math.random()
+                * canvas.width,
+
+            y:
+                Math.random()
+                * canvas.height,
+
+            size:
+                Math.random()*2+1,
+
+            speed:
+                Math.random()*.25+.05,
+
+            opacity:
+                Math.random()*.25+.08
+
+        });
+
+    }
+
+}
+
+
+function animate(){
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    particles.forEach(p=>{
+
+        p.y += p.speed;
+
+        if(p.y > canvas.height){
+
+            p.y = -10;
+
+        }
+
+        ctx.globalAlpha =
+            p.opacity;
+
+        ctx.fillStyle =
+            "#72bfc2";
+
+        ctx.beginPath();
+
+        ctx.arc(
+            p.x,
+            p.y,
+            p.size,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fill();
+
+    });
+
+    requestAnimationFrame(animate);
+
+}
+
+
+window.addEventListener(
+    "resize",
+    resize
+);
+
+resize();
+
+animate();
+
+
+/* ==================================================
+   GO TO QUESTION
+================================================== */
+
+function goToQuestion(){
+
+    const question =
+        document.getElementById(
+            "question"
+        );
+
+    question.scrollIntoView({
+
+        behavior:"smooth",
+
+        block:"center"
+
+    });
+
+}
+
+
+/* ==================================================
+   YES
+================================================== */
+
+function yesAnswer(){
+
+    document
+        .getElementById("answer")
+        .innerHTML =
+        "อ้าว กดตกลงเฉยเลย แบบนี้เราก็มีแฟนแล้วอะดิ 👀";
+
+    createHearts();
+
+}
+
+
+/* ==================================================
+   HEARTS
+================================================== */
+
+function createHearts(){
+
+    const symbols = [
+
+        "🤍",
+        "🩵",
+        "🌿",
+        "✨",
+        "💚"
+
+    ];
+
+    for(let i=0;i<35;i++){
+
+        const heart =
+            document.createElement("div");
+
+        heart.className =
+            "floating-heart";
+
+        heart.innerHTML =
+            symbols[
+                Math.floor(
+                    Math.random()
+                    * symbols.length
+                )
+            ];
+
+        heart.style.left =
+            Math.random()*100
+            + "vw";
+
+        heart.style.fontSize =
+            15 +
+            Math.random()*25
+            + "px";
+
+        heart.style.animationDuration =
+            3 +
+            Math.random()*3
+            + "s";
+
+        document.body
+            .appendChild(heart);
+
+
+        setTimeout(()=>{
+
+            heart.remove();
+
+        },6000);
+
+    }
+
+}
+
+
+/* ==================================================
+   LOADING
+================================================== */
+
+let percent = 0;
+
+const loading =
+    document.getElementById(
+        "loading"
+    );
+
+const percentText =
+    document.getElementById(
+        "percent"
+    );
+
+const loaderBar =
+    document.querySelector(
+        ".loader-bar"
+    );
+
+
+const loadingInterval =
+    setInterval(()=>{
+
+        percent++;
+
+        percentText.textContent =
+            percent;
+
+        loaderBar.style.width =
+            percent + "%";
+
+
+        if(percent >= 100){
+
+            clearInterval(
+                loadingInterval
+            );
+
+
+            setTimeout(()=>{
+
+                loading.classList.add(
+                    "open"
+                );
+
+
+                setTimeout(()=>{
+
+                    loading.classList.add(
+                        "finished"
+                    );
+
+                },1500);
+
+            },400);
+
+        }
+
+    },25);
+
+
+/* ==================================================
+   THINK BUTTON
+   ระบบปุ่มหนี
+================================================== */
+
+const thinkBtn =
+    document.getElementById(
+        "thinkBtn"
+    );
+
+const card =
+    document.querySelector(
+        ".card"
+    );
+
+let runCount = 0;
+
+
+/*
+   ฟังก์ชันคำนวณตำแหน่งปุ่ม
+   โดยยึดขอบของ CARD โดยตรง
+*/
+
+function moveThinkButton(){
+
+    runCount++;
+
+
+    /*
+       เปลี่ยนเป็น absolute
+    */
+
+    thinkBtn.classList.add(
+        "running"
+    );
+
+
+    /*
+       บังคับ browser ให้คำนวณ layout ใหม่
+       ก่อนอ่านขนาดปุ่ม
+    */
+
+    void thinkBtn.offsetWidth;
+
+
+    /*
+       ขนาด card จริง
+    */
+
+    const cardWidth =
+        card.clientWidth;
+
+    const cardHeight =
+        card.clientHeight;
+
+
+    /*
+       ขนาดปุ่ม
+    */
+
+    const btnWidth =
+        thinkBtn.offsetWidth;
+
+    const btnHeight =
+        thinkBtn.offsetHeight;
+
+
+    /*
+       ระยะปลอดภัยจากขอบ
+    */
+
+    const padding = 18;
+
+
+    /*
+       ------------------------------------------
+       X
+       ------------------------------------------
+    */
+
+    const minX =
+        padding;
+
+    const maxX =
+        Math.max(
+            minX,
+            cardWidth -
+            btnWidth -
+            padding
+        );
+
+
+    /*
+       ------------------------------------------
+       Y
+       ------------------------------------------
+
+       ให้ปุ่มเริ่มหนีจากบริเวณกลางการ์ด
+       ไม่ไปทับหัวใจและคำถาม
+    */
+
+    const minY =
+        Math.min(
+            cardHeight -
+            btnHeight -
+            padding,
+
+            cardHeight * 0.52
+        );
+
+    const maxY =
+        Math.max(
+            minY,
+            cardHeight -
+            btnHeight -
+            padding
+        );
+
+
+    /*
+       สุ่มตำแหน่ง
+    */
+
+    let x =
+        minX +
+        Math.random() *
+        (maxX - minX);
+
+    let y =
+        minY +
+        Math.random() *
+        (maxY - minY);
+
+
+    /*
+       ------------------------------------------
+       ตรวจซ้ำอีกครั้ง
+       ป้องกันหลุดกรอบ
+       ------------------------------------------
+    */
+
+    x =
+        Math.max(
+            padding,
+            Math.min(
+                x,
+                cardWidth -
+                btnWidth -
+                padding
+            )
+        );
+
+    y =
+        Math.max(
+            padding,
+            Math.min(
+                y,
+                cardHeight -
+                btnHeight -
+                padding
+            )
+        );
+
+
+    /*
+       ใส่ตำแหน่ง
+    */
+
+    thinkBtn.style.left =
+        `${x}px`;
+
+    thinkBtn.style.top =
+        `${y}px`;
+
+
+    /*
+       สั่น
+    */
+
+    thinkBtn.classList.remove(
+        "shake"
+    );
+
+    void thinkBtn.offsetWidth;
+
+    thinkBtn.classList.add(
+        "shake"
+    );
+
+
+    /*
+       เปลี่ยนข้อความ
+    */
+
+    const messages = [
+
+        "กดทำไม 🤨",
+
+        "อย่ากดเลย 🥺",
+
+        "ลองกดปุ่มอื่น 😳",
+
+        "ไม่ลองกดปุ่มตกลงหรอ 😕",
+
+        "กดปุ่มตกลงหน่อย 🥹"
+
+    ];
+
+
+    thinkBtn.textContent =
+        messages[
+            Math.min(
+                runCount - 1,
+                messages.length - 1
+            )
+        ];
+
+}
+
+
+/* ==================================================
+   DESKTOP
+================================================== */
+
+thinkBtn.addEventListener(
+    "mouseenter",
+    moveThinkButton
+);
+
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+thinkBtn.addEventListener(
+    "touchstart",
+    function(e){
+
+        e.preventDefault();
+
+        moveThinkButton();
+
+    },
+    {
+        passive:false
+    }
+);
+
+
+/* ==================================================
+   CLICK
+================================================== */
+
+thinkBtn.addEventListener(
+    "click",
+    function(e){
+
+        e.preventDefault();
+
+        moveThinkButton();
+
+    }
+);
+
+
+/* ==================================================
+   QUESTION PAPER OPEN
+================================================== */
+
+const questionSection =
+    document.getElementById(
+        "question"
+    );
+
+
+const paperObserver =
+    new IntersectionObserver(
+
+        (entries) => {
+
+            entries.forEach(entry => {
+
+                if(entry.isIntersecting){
+
+                    questionSection.classList.add(
+                        "show-paper"
+                    );
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold:0.2
+        }
+
+    );
+
+
+paperObserver.observe(
+    questionSection
+);
+
+
+</script>
+
+</body>
+</html>
